@@ -1,6 +1,6 @@
 import {isHabit,terminal,type Deck} from './deck'
 import {TEST_MODE,storageSuffix} from './environment'
-export const FREE={tasks:10,habits:5}
+export const FREE={tasks:7,habits:3}
 export function usage(deck:Deck){return{tasks:deck.tasks.filter(t=>!t.archived&&!isHabit(t)&&(!deck.cards.some(c=>c.taskId===t.id)||deck.cards.some(c=>c.taskId===t.id&&!terminal(c)))).length,habits:deck.tasks.filter(t=>!t.archived&&isHabit(t)).length}}
 export class LimitError extends Error{constructor(public kind:'tasks'|'habits'){super(`The free plan allows ${FREE[kind]} active ${kind}. Your existing records and draft are preserved.`)}}
 export function checkCapacity(before:Deck,after:Deck,pro=false){if(pro)return;const a=usage(before),b=usage(after);for(const kind of ['tasks','habits'] as const)if(b[kind]>FREE[kind]&&b[kind]>a[kind])throw new LimitError(kind)}
