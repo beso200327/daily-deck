@@ -27,6 +27,8 @@ self.addEventListener('notificationclick',event=>{
 self.addEventListener('fetch',event=>{
  const request=event.request;
  if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;
+ // Public policy and support pages must load directly from the host.
+ if(/^\\/(?:support|privacy|terms)(?:\\/|$)/.test(new URL(request.url).pathname))return;
  if(request.mode==='navigate'){
   event.respondWith(caches.open(CACHE).then(async cache=>(await cache.match('/'))||fetch(request)));return;
  }
